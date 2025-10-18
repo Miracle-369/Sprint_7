@@ -1,9 +1,10 @@
 
 import allure
 import requests
+from login_method import LoginMethod
 
 from data import Urls
-from conftest import *
+
 
 
 class TestLoginCourier():
@@ -14,6 +15,7 @@ class TestLoginCourier():
         self.courier_log_in = LoginMethod.log_in_courier(gener_courier_data_login[1],gener_courier_data_login[2])
 
         assert self.courier_log_in.status_code == 200
+        assert "id" in self.courier_log_in.json()
 
     @allure.title('Ошибка указав неправильный логин ')
     def test_incorrect_login(self, gener_courier_data_login):
